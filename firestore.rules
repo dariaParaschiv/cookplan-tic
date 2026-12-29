@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Doar API-ul Express (prin Firebase Admin SDK) accesează baza de date.
+    // Orice acces direct din browser este blocat (production mode).
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
