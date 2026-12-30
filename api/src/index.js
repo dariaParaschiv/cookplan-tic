@@ -2,6 +2,8 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const morgan = require('morgan');
+const categoriesRouter = require('./routes/categories'); // <-- NOU
+const recipesRouter = require('./routes/recipes');       // <-- NOU
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -15,6 +17,10 @@ app.use(morgan('dev'));
 app.get('/api/health', (req, res) => {
   res.status(200).json({ status: 'ok', app: 'CookPlan API' });
 });
+
+// Rutele aplicației
+app.use('/api/categories', categoriesRouter); // <-- NOU
+app.use('/api/recipes', recipesRouter);       // <-- NOU
 
 // Middleware pentru rute inexistente (404) — întotdeauna DUPĂ toate rutele
 app.use((req, res) => {
